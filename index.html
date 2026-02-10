@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(#f8d7da, #f4c2c2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Card */
+    .card {
+      background: #efd3d3;
+      width: 85%;
+      max-width: 650px;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      display: none;
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #b11226;
+      margin: 0;
+    }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #b11226;
+      margin-bottom: 30px;
+    }
+
+    p {
+      color: #b11226;
+      font-size: 22px;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin-top: 50px;
+      font-weight: 600;
+    }
+
+    /* Button */
+    .open-btn {
+      padding: 18px 40px;
+      font-size: 22px;
+      border-radius: 40px;
+      border: none;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.07);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+  <h1>Happy Valentine’s Day</h1>
+  <h2>My Love</h2>
+
+  <p>
+    To the one who holds the key to my heart 🔑❤️, my rock, my safe place 🫂,  
+    my home, my soulmate 🤍, my other half, my forever person 👫,  
+    I love you with every ounce of love that my heart holds 💘.
+  </p>
+
+  <p>
+    You are the sweetest soul I've ever known.  
+    Cheers to our 2nd Valentine's Day together,  
+    and here's to forevermore ahead!!! 🎉❤️
+  </p>
+
+  <p class="signature">With love always, your girl</p>
+</div>
+
+<!-- Your uploaded song -->
+<audio id="music" src="locked.mp3"></audio>
+
+<script>
+function openCard() {
+  document.querySelector(".open-btn").style.display = "none";
+  document.getElementById("card").style.display = "block";
+
+  document.getElementById("music").play();
+
+  startHearts();
+  startSparkles();
+}
+
+/* hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+
+/* sparkles */
+function startSparkles() {
+  for(let i=0;i<40;i++){
+    const s = document.createElement("div");
+    s.className="sparkle";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(s);
+  }
+}
+</script>
+
+</body>
+</html>
